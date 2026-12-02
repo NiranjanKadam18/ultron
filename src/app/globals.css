@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030305;
+  --foreground: #f4f4f7;
+  --ultron-red: #ff3046;
+  --ultron-cyan: #00f0ff;
 }
 
 @theme inline {
@@ -12,15 +14,156 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: #030305;
+  color: #f4f4f7;
+  overflow-x: hidden;
+}
+
+/* Subtle futuristic HUD grid */
+.bg-hud-grid {
+  background-image:
+    radial-gradient(circle at 50% 32%, rgba(255, 48, 70, 0.14), transparent 55%),
+    radial-gradient(circle at 50% 32%, rgba(0, 240, 255, 0.06), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes core-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 30px rgba(255, 48, 70, 0.55),
+      0 0 70px rgba(255, 48, 70, 0.25),
+      inset 0 0 25px rgba(255, 48, 70, 0.7);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 0 45px rgba(255, 48, 70, 0.8),
+      0 0 95px rgba(255, 48, 70, 0.4),
+      inset 0 0 35px rgba(255, 48, 70, 0.9);
+  }
+}
+
+@keyframes core-listen {
+  0%,
+  100% {
+    transform: scale(0.98);
+    box-shadow:
+      0 0 35px rgba(255, 48, 70, 0.85),
+      0 0 90px rgba(0, 240, 255, 0.35),
+      inset 0 0 30px rgba(255, 48, 70, 0.9);
+  }
+  50% {
+    transform: scale(1.14);
+    box-shadow:
+      0 0 65px rgba(255, 48, 70, 1),
+      0 0 130px rgba(0, 240, 255, 0.5),
+      inset 0 0 45px rgba(255, 110, 130, 1);
+  }
+}
+
+@keyframes core-speak {
+  0%,
+  100% {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 40px rgba(255, 48, 70, 0.9),
+      0 0 100px rgba(0, 240, 255, 0.45);
+  }
+  25% {
+    transform: scale(1.18);
+    box-shadow:
+      0 0 75px rgba(255, 48, 70, 1),
+      0 0 140px rgba(0, 240, 255, 0.65);
+  }
+  50% {
+    transform: scale(0.96);
+    box-shadow:
+      0 0 35px rgba(255, 48, 70, 0.75),
+      0 0 80px rgba(0, 240, 255, 0.35);
+  }
+  75% {
+    transform: scale(1.13);
+    box-shadow:
+      0 0 65px rgba(255, 48, 70, 0.95),
+      0 0 120px rgba(0, 240, 255, 0.55);
+  }
+}
+
+@keyframes sonar-ping {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+.animate-spin-fast {
+  animation: spin-slow 3s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 11s linear infinite;
+}
+
+.animate-core-idle {
+  animation: core-breathe 3.4s ease-in-out infinite;
+}
+
+.animate-core-listen {
+  animation: core-listen 0.85s ease-in-out infinite;
+}
+
+.animate-core-speak {
+  animation: core-speak 0.55s ease-in-out infinite;
+}
+
+.animate-sonar {
+  animation: sonar-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 48, 70, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 48, 70, 0.6);
 }
